@@ -10,10 +10,15 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sectionIds = ["work", "stack", "contact"];
-      const scrollPosition = window.scrollY + 200;
+    const sectionIds = ["work", "stack", "contact"];
 
+    const handleScroll = () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
+        setActiveSection("contact");
+        return;
+      }
+
+      const scrollPosition = window.scrollY + 180;
       for (const id of sectionIds) {
         const element = document.getElementById(id);
         if (element) {
@@ -25,20 +30,22 @@ export default function Home() {
           }
         }
       }
-      if (window.scrollY < 200) {
+
+      if (window.scrollY < 180) {
         setActiveSection("");
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <div className="min-h-screen">
+    <div id="top" className="min-h-screen">
       <Navbar activeSection={activeSection} />
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main id="main-content" tabIndex={-1} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <IntroSection />
         <WorkSection />
         <StackSection />
