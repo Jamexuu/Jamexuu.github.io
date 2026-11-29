@@ -5,7 +5,8 @@ interface IconProps {
 export function GithubIcon({ className = "w-4 h-4" }: IconProps) {
   return (
     <svg
-      role="img"
+      aria-hidden="true"
+      focusable="false"
       viewBox="0 0 24 24"
       fill="currentColor"
       className={className}
@@ -19,7 +20,8 @@ export function GithubIcon({ className = "w-4 h-4" }: IconProps) {
 export function LinkedinIcon({ className = "w-4 h-4" }: IconProps) {
   return (
     <svg
-      role="img"
+      aria-hidden="true"
+      focusable="false"
       viewBox="0 0 24 24"
       fill="currentColor"
       className={className}
@@ -33,13 +35,56 @@ export function LinkedinIcon({ className = "w-4 h-4" }: IconProps) {
 export function FacebookIcon({ className = "w-4 h-4" }: IconProps) {
   return (
     <svg
-      role="img"
+      aria-hidden="true"
+      focusable="false"
       viewBox="0 0 24 24"
       fill="currentColor"
       className={className}
       xmlns="http://www.w3.org/2000/svg"
     >
       <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+    </svg>
+  );
+}
+
+export function ExternalArrowIcon({ className = "w-3.5 h-3.5" }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 16 16"
+      fill="none"
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M5 3.5H12.5V11M12.25 3.75L3.75 12.25"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+      />
+    </svg>
+  );
+}
+
+export function UpArrowIcon({ className = "w-3.5 h-3.5" }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 16 16"
+      fill="none"
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M8 12.5V3.5M4 7.25L8 3.25L12 7.25"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+      />
     </svg>
   );
 }
