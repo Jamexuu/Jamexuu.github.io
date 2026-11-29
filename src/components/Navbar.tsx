@@ -1,24 +1,34 @@
-import { useState, useEffect } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
+import { ExternalArrowIcon } from "./SocialIcons";
 
 interface NavbarProps {
   activeSection?: string;
 }
 
+const navLinks = [
+  { label: "Work", href: "#work" },
+  { label: "Stack", href: "#stack" },
+  { label: "Contact", href: "#contact" },
+];
+
 export default function Navbar({ activeSection = "" }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isDark, setIsDark] = useState(() =>
+    typeof document !== "undefined" && document.documentElement.classList.contains("dark")
+  );
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 16);
     const handleResize = () => {
       if (window.innerWidth >= 768) {
         setMobileMenuOpen(false);
       }
     };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize);
     return () => {
@@ -27,124 +37,199 @@ export default function Navbar({ activeSection = "" }: NavbarProps) {
     };
   }, []);
 
-  const navLinks = [
-    { label: "Work", href: "#work" },
-    { label: "Stack", href: "#stack" },
-    { label: "Contact", href: "#contact" },
-  ];
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
+
+  const toggleTheme = () => {
+    const nextDark = !isDark;
+    setIsDark(nextDark);
+    document.documentElement.classList.toggle("dark", nextDark);
+    try {
+      localStorage.setItem("portfolio-theme", nextDark ? "dark" : "light");
+    } catch {
+      // Ignore storage failures in restricted browsing contexts.
+    }
+  };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 border-t-2 border-t-brand-500 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-200 ${
         scrolled
-          ? "bg-[#f8faf7]/95 backdrop-blur-md border-b border-stone-200/80 py-2.5 sm:py-3 shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
-          : "bg-[#f8faf7]/80 backdrop-blur-sm border-b border-stone-200/40 py-3 sm:py-4"
+          ? "bg-paper/95 backdrop-blur-sm border-rule"
+          : "bg-paper border-rule/70"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
-        {/* Brand / Logo */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded focus:bg-accent focus:text-accent-ink focus:text-sm focus:font-medium"
+      >
+        Skip to content
+      </a>
+
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
         <a
-          href="#"
+          href="#top"
           onClick={() => setMobileMenuOpen(false)}
-          className="group flex items-center gap-2 sm:gap-2.5 text-stone-900 transition-colors min-w-0"
+          className="inline-flex items-center gap-2.5 min-h-11 py-1 text-ink hover:text-accent active:opacity-80 transition-colors min-w-0"
         >
           <img
             src="/gitofjames_logo.svg"
-            alt={`${personalInfo.preferredName} Logo`}
-            className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+            alt=""
+            aria-hidden="true"
+            width={28}
+            height={28}
+            className="w-7 h-7 object-contain shrink-0"
           />
-          <div className="flex items-baseline gap-1.5 sm:gap-2 min-w-0">
-            <span className="font-semibold text-sm tracking-tight text-stone-900 group-hover:text-brand-700 transition-colors shrink-0">
-              {personalInfo.preferredName.toUpperCase()}
-            </span>
-            <span className="hidden min-[420px]:inline font-mono text-xs text-brand-500 font-normal shrink-0">
-              /
-            </span>
-            <span className="hidden min-[420px]:inline font-mono text-xs text-stone-500 lowercase truncate">
-              {personalInfo.role.toLowerCase()}
-            </span>
-          </div>
+          <span className="font-semibold text-sm tracking-tight shrink-0">
+            {personalInfo.preferredName}
+          </span>
+          <span className="hidden sm:inline font-mono text-xs text-ink-muted truncate">
+            / {personalInfo.role.toLowerCase()}
+          </span>
         </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 font-mono text-xs shrink-0">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.href.slice(1);
-            return (
-              <a
-                key={link.label}
-                href={link.href}
-                className={`px-3 py-1.5 rounded transition-colors ${
-                  isActive
-                    ? "text-brand-800 font-semibold bg-brand-50 border border-brand-200/70"
-                    : "text-stone-600 hover:text-brand-700 hover:bg-brand-50/60 border border-transparent"
-                }`}
-              >
-                {link.label.toUpperCase()}
-              </a>
-            );
-          })}
-
-          <div className="h-4 w-px bg-stone-200 mx-1" />
-
-          <a
-            href="https://github.com/Jamexuu"
-            target="_blank"
-            rel="noreferrer"
-            className="group flex items-center gap-1 px-3 py-1.5 rounded text-stone-700 hover:text-brand-800 hover:bg-brand-50/70 transition-colors"
-          >
-            <span>GITHUB</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-brand-600 transition-colors" />
-          </a>
-        </nav>
-
-        {/* Mobile menu button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 -mr-1 text-stone-700 hover:text-brand-700 rounded-lg hover:bg-brand-50/70 transition-colors shrink-0"
-          aria-label="Toggle navigation"
-          aria-expanded={mobileMenuOpen}
-        >
-          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-t border-stone-200/70 border-b border-stone-200 bg-[#f8faf7]/98 backdrop-blur-md px-4 sm:px-6 py-3 shadow-sm">
-          <div className="flex flex-col gap-1 font-mono text-xs">
+        <div className="hidden md:flex items-center gap-1 shrink-0">
+          <nav aria-label="Primary" className="flex items-center gap-1 text-sm">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.slice(1);
               return (
                 <a
                   key={link.label}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`py-2.5 px-3 rounded transition-colors ${
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative inline-flex items-center min-h-11 px-3 font-medium transition-colors active:opacity-80 ${
                     isActive
-                      ? "bg-brand-50 text-brand-800 font-semibold border border-brand-200/70"
-                      : "text-stone-700 hover:text-brand-700 hover:bg-brand-50/50"
+                      ? "text-ink"
+                      : "text-ink-secondary hover:text-ink"
                   }`}
                 >
-                  {link.label.toUpperCase()}
+                  <span>{link.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-2 left-3 right-3 h-0.5 bg-accent"
+                    />
+                  )}
                 </a>
               );
             })}
 
-            <div className="my-1 border-t border-stone-200/70" />
+            <span aria-hidden="true" className="h-4 w-px bg-rule mx-1.5" />
+
+            <a
+              href="https://github.com/Jamexuu"
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-1.5 min-h-11 px-3 text-ink-secondary hover:text-accent active:opacity-80 font-medium transition-colors"
+            >
+              <span>GitHub</span>
+              <ExternalArrowIcon className="w-3.5 h-3.5 text-ink-muted group-hover:text-accent transition-colors shrink-0" />
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-pressed={isDark}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className="ml-1 inline-flex items-center gap-1.5 min-h-11 px-3 rounded border border-control-border bg-surface hover:bg-subtle active:bg-subtle text-ink text-xs font-mono transition-colors"
+          >
+            {isDark ? (
+              <Sun className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            ) : (
+              <Moon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            )}
+            <span>{isDark ? "Light" : "Dark"}</span>
+          </button>
+        </div>
+
+        <div className="flex md:hidden items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-pressed={isDark}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className="inline-flex items-center justify-center min-h-11 min-w-11 px-2.5 rounded border border-control-border bg-surface hover:bg-subtle active:bg-subtle text-ink transition-colors"
+          >
+            {isDark ? (
+              <Sun className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Moon className="w-4 h-4" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav"
+            className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded border border-control-border bg-surface hover:bg-subtle active:bg-subtle text-ink text-xs font-mono transition-colors"
+          >
+            {mobileMenuOpen ? (
+              <X className="w-4 h-4 shrink-0" aria-hidden="true" />
+            ) : (
+              <Menu className="w-4 h-4 shrink-0" aria-hidden="true" />
+            )}
+            <span>{mobileMenuOpen ? "Close" : "Menu"}</span>
+          </button>
+        </div>
+      </div>
+
+      {mobileMenuOpen && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile"
+          className="md:hidden border-t border-rule bg-paper px-4 sm:px-6 py-3"
+        >
+          <div className="flex flex-col gap-1.5 text-sm">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.slice(1);
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center justify-between min-h-11 px-3 rounded font-medium transition-colors active:bg-subtle ${
+                    isActive
+                      ? "bg-subtle text-ink border-l-2 border-accent"
+                      : "text-ink-secondary hover:bg-subtle hover:text-ink"
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  {isActive && (
+                    <span className="font-mono text-xs text-accent">Current</span>
+                  )}
+                </a>
+              );
+            })}
+
+            <div className="my-1 border-t border-rule" />
 
             <a
               href="https://github.com/Jamexuu"
               target="_blank"
               rel="noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between py-2.5 px-3 rounded text-brand-800 hover:bg-brand-50/60 font-medium transition-colors"
+              className="flex items-center justify-between min-h-11 px-3 rounded text-ink hover:bg-subtle active:bg-subtle font-medium transition-colors"
             >
-              <span>GITHUB PROFILE</span>
-              <ArrowUpRight className="w-4 h-4 text-brand-600 shrink-0" />
+              <span>GitHub profile</span>
+              <ExternalArrowIcon className="w-3.5 h-3.5 text-accent shrink-0" />
             </a>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );
