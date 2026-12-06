@@ -45,7 +45,7 @@ export const projects: Project[] = [
     role: "Fullstack Developer, Integration Architect",
     period: "2025",
     description: "Third-year e-commerce ordering platform built in a two-group collaboration to exchange validated order and fulfillment data with the PackIT packaging service.",
-    techStack: ["PHP", "MySQL", "JavaScript", "REST API", "Tailwind CSS", "Git"],
+    techStack: ["PHP", "MySQL", "JavaScript", "REST API", "Bootstrap CSS", "Git"],
     contributions: [
       "Built the EasyBuy web platform in PHP, MySQL, and JavaScript, covering product catalogs, cart state, and checkout flows",
       "Designed the relational MySQL schema for order processing, inventory items, and transactional states",
