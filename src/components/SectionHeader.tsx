@@ -14,7 +14,7 @@ export default function SectionHeader({
   className = "",
 }: SectionHeaderProps) {
   return (
-    <div className={`mb-8 sm:mb-10 lg:mb-12 ${className}`}>
+    <div className={`mb-6 sm:mb-8 lg:mb-9 ${className}`}>
       <p className="mb-2.5 font-mono text-xs font-medium text-accent">
         {label}
       </p>
@@ -31,7 +31,7 @@ export default function SectionHeader({
           )}
         </div>
       ) : (
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 lg:gap-10 pb-5 border-b border-rule">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 lg:gap-10">
           <h2 className="text-[clamp(1.5rem,2.6vw,2rem)] font-semibold text-ink tracking-tight leading-snug">
             {title}
           </h2>
