@@ -38,8 +38,25 @@ export const projects: Project[] = [
     liveUrl: "https://pharmadali.com"
   },
   {
-    id: "easybuy",
+    id: "inai",
     number: "02",
+    title: "Inai",
+    category: "Personal Project · Mobile Health Tracker",
+    role: "Solo Developer",
+    period: "2026 - Present",
+    description: "Offline-first React Native app built for my mom to manage daily maintenance medications, track blood pressure and blood sugar readings, and export history logs for doctor visits.",
+    techStack: ["React Native", "Expo", "TypeScript", "SQLite", "Zustand", "NativeWind", "Notifee"],
+    contributions: [
+      "Designed a local SQLite schema and layered repository/service architecture for medications, schedules, dose logs, vitals, and meal records",
+      "Built a senior-friendly mobile interface with grouped daily schedules, one-tap dose logging, pill inventory tracking, and high-contrast typography",
+      "Implemented scheduled local notifications with Notifee for medication time slots, blood pressure checks, and blood sugar reminders",
+      "Added timestamped PDF report generation and sharing so medication and vital history can be brought directly to doctor appointments"
+    ],
+    githubUrl: "https://github.com/Jamexuu/Inai"
+  },
+  {
+    id: "easybuy",
+    number: "03",
     title: "EasyBuy (EasyBuy-x-PackIT)",
     category: "E-Commerce & System Integration",
     role: "Fullstack Developer, Integration Architect",
@@ -56,7 +73,7 @@ export const projects: Project[] = [
   },
   {
     id: "papernest",
-    number: "03",
+    number: "04",
     title: "Papernest",
     category: "Python / Flask Web System",
     role: "Backend & Database Developer",

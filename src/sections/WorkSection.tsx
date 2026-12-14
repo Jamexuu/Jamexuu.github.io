@@ -8,8 +8,8 @@ export default function WorkSection() {
     <section id="work" className="scroll-mt-16 sm:scroll-mt-20 py-14 sm:py-18 lg:py-22 border-b border-rule">
       <SectionHeader
         label="Selected work"
-        title="Academic systems & software projects"
-        description="Coursework builds and team collaborations centered on relational data modeling and backend APIs."
+        title="Academic & personal software projects"
+        description="Personal builds, coursework systems, and team collaborations centered on relational data modeling, backend APIs, and everyday usability."
       />
 
       <div>
