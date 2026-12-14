@@ -3,7 +3,7 @@ import profilePic from "../assets/2_Mercado_JamesFrancis_Pic 2.png";
 
 export default function IntroSection() {
   return (
-    <section className="pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 border-b border-rule">
+    <section className="pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20">
       <div className="grid grid-cols-1 md:grid-cols-12 md:grid-rows-[auto_1fr] gap-y-6 md:gap-x-10 lg:gap-x-12 items-start">
         <div className="md:col-start-1 md:col-end-8 lg:col-end-9 md:row-start-1 space-y-2 min-w-0">
           <h1 className="text-[clamp(2rem,4.5vw,3.25rem)] font-semibold text-ink tracking-tight leading-[1.12]">
