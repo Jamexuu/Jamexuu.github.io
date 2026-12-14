@@ -5,7 +5,7 @@ import { projects } from "../data/portfolioData";
 
 export default function WorkSection() {
   return (
-    <section id="work" className="scroll-mt-16 sm:scroll-mt-20 py-14 sm:py-18 lg:py-22">
+    <section id="work" className="scroll-mt-16 sm:scroll-mt-20 py-9 sm:py-11 lg:py-14">
       <SectionHeader
         label="Selected work"
         title="Academic & personal software projects"

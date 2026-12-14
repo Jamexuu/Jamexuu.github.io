@@ -35,7 +35,7 @@ export default function ContactSection() {
   const externalProfiles = socialLinks.filter((link) => link.type !== "email");
 
   return (
-    <section id="contact" className="scroll-mt-16 sm:scroll-mt-20 py-14 sm:py-18 lg:py-22">
+    <section id="contact" className="scroll-mt-16 sm:scroll-mt-20 py-9 sm:py-11 lg:py-14">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div className="lg:col-span-7 space-y-6 min-w-0">
           <div className="space-y-2.5">

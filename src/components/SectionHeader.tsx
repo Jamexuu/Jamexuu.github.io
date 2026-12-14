@@ -14,7 +14,7 @@ export default function SectionHeader({
   className = "",
 }: SectionHeaderProps) {
   return (
-    <div className={`mb-8 sm:mb-10 lg:mb-12 ${className}`}>
+    <div className={`mb-6 sm:mb-8 lg:mb-9 ${className}`}>
       <p className="mb-2.5 font-mono text-xs font-medium text-accent">
         {label}
       </p>

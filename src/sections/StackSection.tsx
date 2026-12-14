@@ -3,7 +3,7 @@ import { techStackData } from "../data/portfolioData";
 
 export default function StackSection() {
   return (
-    <section id="stack" className="scroll-mt-16 sm:scroll-mt-20 py-14 sm:py-18 lg:py-22">
+    <section id="stack" className="scroll-mt-16 sm:scroll-mt-20 py-9 sm:py-11 lg:py-14">
       <SectionHeader
         label="Engineering stack"
         title="Languages, frameworks & tooling"
