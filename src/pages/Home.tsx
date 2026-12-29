@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "react-router";
 import Navbar from "../components/Navbar";
 import IntroSection from "../sections/IntroSection";
 import WorkSection from "../sections/WorkSection";
@@ -8,6 +9,18 @@ import Footer from "../components/Footer";
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("");
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView();
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [hash]);
 
   useEffect(() => {
     const sectionIds = ["projects", "stack", "contact"];
