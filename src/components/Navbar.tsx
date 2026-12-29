@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Link } from "react-router";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
 import { ExternalArrowIcon } from "./SocialIcons";
@@ -8,9 +9,9 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { label: "Work", href: "#work" },
-  { label: "Stack", href: "#stack" },
-  { label: "Contact", href: "#contact" },
+  { label: "Projects", href: "/#projects", id: "projects" },
+  { label: "Stack", href: "/#stack", id: "stack" },
+  { label: "Contact", href: "/#contact", id: "contact" },
 ];
 
 export default function Navbar({ activeSection = "" }: NavbarProps) {
@@ -78,8 +79,8 @@ export default function Navbar({ activeSection = "" }: NavbarProps) {
       </a>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
-        <a
-          href="#top"
+        <Link
+          to="/"
           onClick={() => setMobileMenuOpen(false)}
           className="inline-flex items-center gap-2.5 min-h-11 py-1 text-ink hover:text-accent active:opacity-80 transition-colors min-w-0"
         >
@@ -97,16 +98,16 @@ export default function Navbar({ activeSection = "" }: NavbarProps) {
           <span className="hidden sm:inline font-mono text-xs text-ink-muted truncate">
             / {personalInfo.role.toLowerCase()}
           </span>
-        </a>
+        </Link>
 
         <div className="hidden md:flex items-center gap-1 shrink-0">
           <nav aria-label="Primary" className="flex items-center gap-1 text-sm">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href.slice(1);
+              const isActive = activeSection === link.id;
               return (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={link.href}
                   aria-current={isActive ? "location" : undefined}
                   className={`relative inline-flex items-center min-h-11 px-3 font-medium transition-colors active:opacity-80 ${
                     isActive
@@ -121,7 +122,7 @@ export default function Navbar({ activeSection = "" }: NavbarProps) {
                       className="absolute bottom-2 left-3 right-3 h-0.5 bg-accent"
                     />
                   )}
-                </a>
+                </Link>
               );
             })}
 
@@ -195,11 +196,11 @@ export default function Navbar({ activeSection = "" }: NavbarProps) {
         >
           <div className="flex flex-col gap-1.5 text-sm">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href.slice(1);
+              const isActive = activeSection === link.id;
               return (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={link.href}
                   aria-current={isActive ? "location" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center justify-between min-h-11 px-3 rounded font-medium transition-colors active:bg-subtle ${
@@ -212,7 +213,7 @@ export default function Navbar({ activeSection = "" }: NavbarProps) {
                   {isActive && (
                     <span className="font-mono text-xs text-accent">Current</span>
                   )}
-                </a>
+                </Link>
               );
             })}
 

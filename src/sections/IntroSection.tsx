@@ -27,7 +27,7 @@ export default function IntroSection() {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
             <a
-              href="#work"
+              href="#projects"
               className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded bg-accent hover:bg-accent-hover active:opacity-90 text-accent-ink text-sm font-medium transition-colors"
             >
               View selected projects

@@ -7,7 +7,6 @@ export default function StackSection() {
       <SectionHeader
         label="Engineering stack"
         title="Languages, frameworks & tooling"
-        description="Tools used across backend services, client interfaces, and local development environments."
         align="stacked"
       />
 
@@ -15,31 +14,22 @@ export default function StackSection() {
         {techStackData.map((category) => (
           <div
             key={category.title}
-            className="py-7 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
+            className="py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline"
           >
-            <div className="lg:col-span-4 space-y-2 min-w-0">
-              <h3 className="text-lg font-semibold text-ink tracking-tight">
-                {category.title}
-              </h3>
-              <p className="text-sm text-ink-secondary leading-relaxed">
-                {category.description}
-              </p>
-            </div>
+            <h3 className="md:col-span-4 text-sm font-medium text-ink-secondary tracking-tight">
+              {category.title}
+            </h3>
 
-            <dl className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 min-w-0">
+            <ul className="md:col-span-8 flex flex-wrap gap-2">
               {category.technologies.map((tech) => (
-                <div key={tech.name} className="min-w-0">
-                  <dt className="font-mono text-sm font-medium text-ink">
-                    {tech.name}
-                  </dt>
-                  {tech.note && (
-                    <dd className="text-xs sm:text-sm text-ink-secondary mt-1 leading-relaxed">
-                      {tech.note}
-                    </dd>
-                  )}
-                </div>
+                <li
+                  key={tech.name}
+                  className="px-3 py-1.5 rounded border border-rule bg-surface font-mono text-xs sm:text-sm text-ink"
+                >
+                  {tech.name}
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
         ))}
       </div>
