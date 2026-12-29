@@ -53,8 +53,26 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Jamexuu/Inai"
   },
   {
-    id: "easybuy",
+    id: "faker-medicine",
     number: "03",
+    title: "Faker Medicine",
+    category: "Open-Source PHP Package · FakerPHP Provider",
+    role: "Author & Maintainer",
+    period: "2026 - Present",
+    description: "Framework-agnostic FakerPHP provider with zero-config Laravel auto-discovery, published on Packagist for generating realistic, clinically coherent, and legally safe medicine and pharmacy inventory test data.",
+    techStack: ["PHP", "Laravel", "FakerPHP", "Composer", "Laravel Pint", "GitHub Actions"],
+    contributions: [
+      "Curated 81 INN generic medicines with clinically coherent presentations matching dosage form, strength, route of administration, packaging, WHO ATC code, storage conditions, and OTC/Rx classification",
+      "Generated legally safe fictional brand names, manufacturers, and valid synthetic GS1 internal-use EAN-13 barcodes (2xx prefix) to avoid trademark or retail collisions",
+      "Built pharmacy inventory helpers for batch/lot numbers, SKUs, unit pricing, and valid, near-expiry, or expired date states for testing expiry alerts",
+      "Added zero-config Laravel package auto-discovery for fake() and Eloquent factories, published on Packagist with automated CI test and lint workflows"
+    ],
+    githubUrl: "https://github.com/Jamexuu/faker-medicine",
+    liveUrl: "https://packagist.org/packages/jamexuu/faker-medicine"
+  },
+  {
+    id: "easybuy",
+    number: "04",
     title: "EasyBuy (EasyBuy-x-PackIT)",
     category: "E-Commerce & System Integration",
     role: "Fullstack Developer, Integration Architect",
@@ -71,7 +89,7 @@ export const projects: Project[] = [
   },
   {
     id: "papernest",
-    number: "04",
+    number: "05",
     title: "Papernest",
     category: "Python / Flask Web System",
     role: "Backend & Database Developer",
@@ -89,8 +107,8 @@ export const projects: Project[] = [
 
 export const techStackData: TechCategory[] = [
   {
-    title: "Backend & Databases",
-    description: "Server-side languages, frameworks, and databases used for business logic and data persistence.",
+    title: "Backend & Integration",
+    description: "Server-side languages, frameworks, databases, and service integrations used for business logic and data persistence.",
     technologies: [
       { name: "Laravel", note: "REST APIs, MVC, Eloquent ORM, auth middleware, migrations" },
       { name: "PHP", note: "Server-side logic, session handling, script automation" },
@@ -98,29 +116,32 @@ export const techStackData: TechCategory[] = [
       { name: "Firebase", note: "Cloud Messaging (FCM), Firestore, Auth, real-time sync" },
       { name: "Python / Flask", note: "Web routes, backend utilities, data schemas, forms" },
       { name: "REST APIs", note: "Endpoint routing, HTTP status codes, JSON contracts" },
-      { name: "Java", note: "Object-oriented programming, data structures, JDBC" }
+      { name: "Java", note: "Object-oriented programming, data structures, JDBC" },
+      { name: "Gemini AI API", note: "LLM endpoint integration and structured prompts" },
+      { name: "System Integration", note: "Inter-system API contracts and cross-service data sync" }
     ]
   },
   {
-    title: "Frontend & Integration",
-    description: "Client-side languages and frameworks used to consume backend APIs and build web and mobile interfaces.",
+    title: "Frontend",
+    description: "Client-side languages and frameworks used to build web and mobile interfaces.",
     technologies: [
       { name: "TypeScript", note: "Type safety, API payload definitions, interfaces" },
       { name: "React", note: "Component hierarchy, hooks, API data fetching" },
+      { name: "React Native", note: "Mobile client interfaces consuming backend APIs" },
       { name: "JavaScript (ES6+)", note: "Async/await, Fetch API, data transformations" },
       { name: "Tailwind CSS", note: "Responsive layouts, utility styling, UI states" },
-      { name: "React Native", note: "Mobile client interfaces consuming backend APIs" },
-      { name: "Gemini AI API", note: "LLM endpoint integration and structured prompts" }
+      { name: "Bootstrap CSS", note: "Grid layouts, responsive components, utility classes" }
     ]
   },
   {
-    title: "Infrastructure & Exploring",
-    description: "Containerization, version control, and architecture topics applied across coursework and team builds.",
+    title: "Infrastructure & Tooling",
+    description: "Containerization, server deployment, version control, and workflow tools applied across coursework and team builds.",
     technologies: [
       { name: "Docker", note: "Containerizing local development stacks and production services" },
+      { name: "VPS", note: "Deploying and managing Linux cloud servers for production web services" },
       { name: "Git & GitHub", note: "Branching workflows, pull requests, multi-contributor history" },
-      { name: "System Integration", note: "Inter-system API contracts and cross-service data sync" },
-      { name: "Database Indexing", note: "Query profiling, execution plans, relational normalization" }
+      { name: "Postman", note: "API testing, request collections, and endpoint verification" },
+      { name: "Figma", note: "UI wireframing, layout prototyping, and design handoff" }
     ]
   }
 ];
