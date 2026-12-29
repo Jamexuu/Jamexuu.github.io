@@ -10,7 +10,7 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
-    const sectionIds = ["work", "stack", "contact"];
+    const sectionIds = ["projects", "stack", "contact"];
 
     const handleScroll = () => {
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {

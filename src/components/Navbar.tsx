@@ -8,7 +8,7 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { label: "Work", href: "#work" },
+  { label: "Projects", href: "#projects" },
   { label: "Stack", href: "#stack" },
   { label: "Contact", href: "#contact" },
 ];
