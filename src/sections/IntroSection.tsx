@@ -1,5 +1,5 @@
 import { personalInfo } from "../data/portfolioData";
-import profilePic from "../assets/2_Mercado_JamesFrancis_Pic 2.png";
+import PortraitLanyard from "../components/PortraitLanyard";
 
 export default function IntroSection() {
   return (
@@ -14,23 +14,7 @@ export default function IntroSection() {
           </p>
         </div>
 
-        <figure className="md:col-start-8 lg:col-start-9 md:col-end-13 md:row-start-1 md:row-end-3 w-full max-w-[260px] sm:max-w-[280px] md:max-w-none mx-auto md:mx-0 md:justify-self-end border border-rule bg-surface p-2.5 rounded-md">
-          <div className="aspect-[24/25] w-full overflow-hidden rounded-sm bg-subtle">
-            <img
-              src={profilePic}
-              alt={`Portrait of ${personalInfo.name}`}
-              width={384}
-              height={400}
-              fetchPriority="high"
-              decoding="async"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <figcaption className="mt-2.5 px-1 flex items-center justify-between gap-2 font-mono text-xs text-ink-muted">
-            <span className="text-ink font-medium truncate">{personalInfo.name}</span>
-            <span className="shrink-0">PH</span>
-          </figcaption>
-        </figure>
+        <PortraitLanyard />
 
         <div className="md:col-start-1 md:col-end-8 lg:col-end-9 md:row-start-2 flex flex-col gap-6 min-w-0">
           <p className="text-ink-secondary text-base sm:text-lg max-w-xl leading-relaxed">
