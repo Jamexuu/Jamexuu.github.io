@@ -5,11 +5,9 @@ export const personalInfo = {
   preferredName: "James",
   handle: "Jamexuu",
   role: "Student Software Engineer",
-  educationBadge: "BSIT, Polytechnic University of the Philippines",
+  educationBadge: "BSIT, PUP Sto. Tomas",
   location: "Batangas, Philippines",
-  timezone: "GMT+8",
-  status: "Learning & building",
-  headline: "Information Technology undergraduate at the Polytechnic University of the Philippines. Focused on backend architecture, relational database design, and web systems.",
+  headline: "Information Technology undergraduate at PUP Sto. Tomas. Focused on backend architecture, relational database design, and web and app development.",
   bio: [
     "I started programming in senior high school with basic algorithmic exercises and became interested in how applications store and move data reliably.",
     "Most of my work focuses on what runs behind the interface: relational database schemas, entity relationships, and predictable API endpoints.",
@@ -154,7 +152,7 @@ export const timelineMilestones: TimelineMilestone[] = [
   {
     year: "2023 - Present",
     title: "Bachelor of Science in Information Technology",
-    institution: "Polytechnic University of the Philippines (PUP)",
+    institution: "Polytechnic University of the Philippines – Sto. Tomas (PUP Sto. Tomas)",
     description: "Coursework in backend software engineering, relational database systems, web applications, and multi-group system integration.",
     badge: "Current"
   },
