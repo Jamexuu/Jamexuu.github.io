@@ -1,12 +1,14 @@
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "../types/portfolio";
+import Tooltip from "./Tooltip";
 
 interface ProjectItemProps {
   project: Project;
 }
 
 export default function ProjectItem({ project }: ProjectItemProps) {
+  const hiddenTech = project.techStack.slice(4);
   return (
     <Link
       to={`/projects/${project.id}`}
@@ -24,7 +26,9 @@ export default function ProjectItem({ project }: ProjectItemProps) {
               aria-hidden="true"
               className="w-1.5 h-1.5 rounded-full bg-accent/80 shrink-0"
             />
-            <span className="truncate text-ink-secondary">{project.category}</span>
+            <Tooltip content={project.category} side="top" onlyWhenTruncated>
+              <span className="truncate text-ink-secondary">{project.category}</span>
+            </Tooltip>
           </span>
           <span className="shrink-0">{project.period}</span>
         </div>
@@ -53,10 +57,12 @@ export default function ProjectItem({ project }: ProjectItemProps) {
               {tech}
             </span>
           ))}
-          {project.techStack.length > 4 && (
-            <span className="px-2 py-0.5 rounded bg-subtle font-mono text-[11px] text-ink-muted">
-              +{project.techStack.length - 4}
-            </span>
+          {hiddenTech.length > 0 && (
+            <Tooltip content={hiddenTech.join(" · ")} side="top" mono maxWidth={280}>
+              <span className="px-2 py-0.5 rounded bg-subtle font-mono text-[11px] text-ink-muted hover:text-ink transition-colors">
+                +{hiddenTech.length}
+              </span>
+            </Tooltip>
           )}
         </div>
 

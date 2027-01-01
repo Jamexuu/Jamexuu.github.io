@@ -219,3 +219,38 @@ export const socialLinks: SocialLink[] = [
     type: "facebook"
   }
 ];
+
+const projectTechNotes: Record<string, string> = {
+  "REST API": "Endpoint routing, HTTP status codes, JSON contracts",
+  "Firebase (FCM)": "Cloud Messaging for order and inventory push notifications",
+  "JavaScript": "Async/await, Fetch API, DOM state, data transformations",
+  "Git": "Branching workflows, pull requests, multi-contributor history",
+  "Python": "Backend utilities, web controllers, scripting",
+  "Flask": "Modular route controllers, server-side validation, templates",
+  "Expo": "Managed React Native toolchain, builds, and native modules",
+  "SQLite": "Embedded local relational storage for offline-first mobile data",
+  "Zustand": "Lightweight client state management for React Native",
+  "NativeWind": "Tailwind CSS utility styling for React Native interfaces",
+  "Notifee": "Scheduled local notifications and reminders on mobile devices",
+  "FakerPHP": "Extensible PHP library for generating structured fake test data",
+  "Composer": "PHP dependency management, PSR-4 autoloading, and Packagist publishing",
+  "Laravel Pint": "Zero-config PHP code style fixer for consistent formatting",
+  "GitHub Actions": "Automated CI workflows for test suites and linting",
+  "Relational Schemas": "Normalized tables, foreign keys, and entity relationships",
+  "REST Routes": "Resource-oriented HTTP route handlers and JSON responses"
+};
+
+const techNoteMap: Record<string, string> = {
+  ...projectTechNotes,
+  ...Object.fromEntries(
+    techStackData.flatMap((category) =>
+      category.technologies
+        .filter((tech): tech is { name: string; note: string } => Boolean(tech.note))
+        .map((tech) => [tech.name, tech.note])
+    )
+  )
+};
+
+export function getTechNote(name: string): string | undefined {
+  return techNoteMap[name];
+}

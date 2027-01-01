@@ -4,13 +4,23 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { GithubIcon, ExternalArrowIcon } from "../components/SocialIcons";
-import { projects } from "../data/portfolioData";
+import Tooltip from "../components/Tooltip";
+import { getTechNote, projects } from "../data/portfolioData";
 
 function getLiveLabel(url: string) {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
   } catch {
     return "Live site";
+  }
+}
+
+function getRepoLabel(url: string) {
+  try {
+    const parsed = new URL(url);
+    return `${parsed.hostname.replace(/^www\./, "")}${parsed.pathname.replace(/\/$/, "")}`;
+  } catch {
+    return "View source on GitHub";
   }
 }
 
@@ -105,27 +115,31 @@ export default function ProjectDetail() {
             {(project.liveUrl || project.githubUrl) && (
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded bg-accent hover:bg-accent-hover active:opacity-90 text-accent-ink text-xs font-mono font-medium whitespace-nowrap transition-colors"
-                  >
-                    <span>{getLiveLabel(project.liveUrl)}</span>
-                    <ExternalArrowIcon className="w-3.5 h-3.5 shrink-0" />
-                  </a>
+                  <Tooltip content={project.liveUrl} side="top" mono maxWidth={320}>
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded bg-accent hover:bg-accent-hover active:opacity-90 text-accent-ink text-xs font-mono font-medium whitespace-nowrap transition-colors"
+                    >
+                      <span>{getLiveLabel(project.liveUrl)}</span>
+                      <ExternalArrowIcon className="w-3.5 h-3.5 shrink-0" />
+                    </a>
+                  </Tooltip>
                 )}
                 {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded border border-control-border bg-surface hover:bg-subtle active:bg-subtle text-ink text-xs font-mono font-medium whitespace-nowrap transition-colors"
-                  >
-                    <GithubIcon className="w-3.5 h-3.5 shrink-0" />
-                    <span>Repository</span>
-                    <ExternalArrowIcon className="w-3.5 h-3.5 text-ink-muted shrink-0" />
-                  </a>
+                  <Tooltip content={getRepoLabel(project.githubUrl)} side="top" mono maxWidth={320}>
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded border border-control-border bg-surface hover:bg-subtle active:bg-subtle text-ink text-xs font-mono font-medium whitespace-nowrap transition-colors"
+                    >
+                      <GithubIcon className="w-3.5 h-3.5 shrink-0" />
+                      <span>Repository</span>
+                      <ExternalArrowIcon className="w-3.5 h-3.5 text-ink-muted shrink-0" />
+                    </a>
+                  </Tooltip>
                 )}
               </div>
             )}
@@ -161,14 +175,19 @@ export default function ProjectDetail() {
                 Stack
               </h2>
               <ul className="md:col-span-8 flex flex-wrap gap-2">
-                {project.techStack.map((tech) => (
-                  <li
-                    key={tech}
-                    className="px-3 py-1.5 rounded border border-rule bg-surface font-mono text-xs sm:text-sm text-ink"
-                  >
-                    {tech}
-                  </li>
-                ))}
+                {project.techStack.map((tech) => {
+                  const note = getTechNote(tech);
+                  return (
+                    <Tooltip key={tech} content={note} side="top" maxWidth={260}>
+                      <li
+                        tabIndex={note ? 0 : undefined}
+                        className="px-3 py-1.5 rounded border border-rule bg-surface font-mono text-xs sm:text-sm text-ink transition-colors hover:border-control-border hover:bg-subtle/60"
+                      >
+                        {tech}
+                      </li>
+                    </Tooltip>
+                  );
+                })}
               </ul>
             </section>
           </div>
@@ -187,9 +206,11 @@ export default function ProjectDetail() {
                     <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>Previous</span>
                   </span>
-                  <span className="text-sm sm:text-base font-semibold text-ink group-hover:text-accent transition-colors truncate">
-                    {previousProject.title}
-                  </span>
+                  <Tooltip content={previousProject.title} side="top" onlyWhenTruncated>
+                    <span className="text-sm sm:text-base font-semibold text-ink group-hover:text-accent transition-colors truncate">
+                      {previousProject.title}
+                    </span>
+                  </Tooltip>
                 </Link>
               )}
             </div>
@@ -204,9 +225,11 @@ export default function ProjectDetail() {
                     <span>Next</span>
                     <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   </span>
-                  <span className="text-sm sm:text-base font-semibold text-ink group-hover:text-accent transition-colors truncate max-w-full">
-                    {nextProject.title}
-                  </span>
+                  <Tooltip content={nextProject.title} side="top" onlyWhenTruncated>
+                    <span className="text-sm sm:text-base font-semibold text-ink group-hover:text-accent transition-colors truncate max-w-full">
+                      {nextProject.title}
+                    </span>
+                  </Tooltip>
                 </Link>
               )}
             </div>

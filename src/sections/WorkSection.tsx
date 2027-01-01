@@ -2,6 +2,7 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
 import ProjectItem from "../components/ProjectItem";
+import Tooltip from "../components/Tooltip";
 import { ExternalArrowIcon } from "../components/SocialIcons";
 import { projects } from "../data/portfolioData";
 
@@ -69,25 +70,29 @@ export default function WorkSection() {
       />
 
       <div className="relative">
-        <button
-          type="button"
-          onClick={() => scrollByCard(-1)}
-          disabled={!canScrollLeft}
-          aria-label="Previous projects"
-          className="hidden sm:inline-flex items-center justify-center absolute -left-4 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-rule bg-surface/95 backdrop-blur-sm text-ink shadow-sm hover:border-control-border hover:bg-subtle disabled:opacity-0 disabled:pointer-events-none transition-all duration-200"
-        >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-        </button>
+        <Tooltip content="Previous project" side="top" disabled={!canScrollLeft}>
+          <button
+            type="button"
+            onClick={() => scrollByCard(-1)}
+            disabled={!canScrollLeft}
+            aria-label="Previous projects"
+            className="hidden sm:inline-flex items-center justify-center absolute -left-4 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-rule bg-surface/95 backdrop-blur-sm text-ink shadow-sm hover:border-control-border hover:bg-subtle disabled:opacity-0 disabled:pointer-events-none transition-all duration-200"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </Tooltip>
 
-        <button
-          type="button"
-          onClick={() => scrollByCard(1)}
-          disabled={!canScrollRight}
-          aria-label="Next projects"
-          className="hidden sm:inline-flex items-center justify-center absolute -right-4 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-rule bg-surface/95 backdrop-blur-sm text-ink shadow-sm hover:border-control-border hover:bg-subtle disabled:opacity-0 disabled:pointer-events-none transition-all duration-200"
-        >
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </button>
+        <Tooltip content="Next project" side="top" disabled={!canScrollRight}>
+          <button
+            type="button"
+            onClick={() => scrollByCard(1)}
+            disabled={!canScrollRight}
+            aria-label="Next projects"
+            className="hidden sm:inline-flex items-center justify-center absolute -right-4 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-rule bg-surface/95 backdrop-blur-sm text-ink shadow-sm hover:border-control-border hover:bg-subtle disabled:opacity-0 disabled:pointer-events-none transition-all duration-200"
+          >
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </Tooltip>
 
         <div
           aria-hidden="true"
@@ -120,23 +125,29 @@ export default function WorkSection() {
           {projects.map((project, index) => {
             const isActive = index === activeIndex;
             return (
-              <button
+              <Tooltip
                 key={project.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-label={`Go to ${project.title}`}
-                onClick={() => scrollToIndex(index)}
-                className="py-2 px-0.5 group"
+                content={`${project.number} · ${project.title}`}
+                side="top"
+                mono
               >
-                <span
-                  className={`block h-1 rounded-full transition-all duration-300 ${
-                    isActive
-                      ? "w-7 bg-accent"
-                      : "w-2.5 bg-rule group-hover:bg-ink-muted"
-                  }`}
-                />
-              </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Go to ${project.title}`}
+                  onClick={() => scrollToIndex(index)}
+                  className="py-2 px-0.5 group"
+                >
+                  <span
+                    className={`block h-1 rounded-full transition-all duration-300 ${
+                      isActive
+                        ? "w-7 bg-accent"
+                        : "w-2.5 bg-rule group-hover:bg-ink-muted"
+                    }`}
+                  />
+                </button>
+              </Tooltip>
             );
           })}
         </div>
