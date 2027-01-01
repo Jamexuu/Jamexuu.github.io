@@ -141,7 +141,9 @@ export const techStackData: TechCategory[] = [
       { name: "VPS", note: "Deploying and managing Linux cloud servers for production web services" },
       { name: "Git & GitHub", note: "Branching workflows, pull requests, multi-contributor history" },
       { name: "Postman", note: "API testing, request collections, and endpoint verification" },
-      { name: "Figma", note: "UI wireframing, layout prototyping, and design handoff" }
+      { name: "Figma", note: "UI wireframing, layout prototyping, and design handoff" },
+      { name: "Antigravity", note: "Agentic development environment for coding, debugging, and project workflows" },
+      { name: "Claude", note: "AI coding assistant for code review, architecture exploration, and debugging" }
     ]
   }
 ];
