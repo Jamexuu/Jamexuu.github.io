@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Copy, Check } from "lucide-react";
 import { personalInfo, socialLinks } from "../data/portfolioData";
 import { GithubIcon, LinkedinIcon, FacebookIcon, ExternalArrowIcon } from "../components/SocialIcons";
+import Tooltip from "../components/Tooltip";
 
 const EMAIL_ADDRESS = "jamesfrancislmercado@gmail.com";
 
@@ -56,30 +57,45 @@ export default function ContactSection() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <a
-                href={`mailto:${EMAIL_ADDRESS}`}
-                className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded bg-accent hover:bg-accent-hover active:opacity-90 text-accent-ink text-sm font-medium transition-colors"
-              >
-                Email James
-              </a>
+              <Tooltip content="Open in your default mail app" side="top">
+                <a
+                  href={`mailto:${EMAIL_ADDRESS}`}
+                  className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded bg-accent hover:bg-accent-hover active:opacity-90 text-accent-ink text-sm font-medium transition-colors"
+                >
+                  Email James
+                </a>
+              </Tooltip>
 
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 rounded border border-control-border bg-surface hover:bg-subtle active:bg-subtle text-ink text-sm font-medium transition-colors"
+              <Tooltip
+                content={
+                  copyState === "copied"
+                    ? "Copied to clipboard"
+                    : copyState === "error"
+                      ? "Clipboard unavailable"
+                      : `Copy ${EMAIL_ADDRESS}`
+                }
+                side="top"
+                hideOnClick={false}
+                mono={copyState === "idle"}
               >
-                {copyState === "copied" ? (
-                  <>
-                    <Check className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-                    <span>Email copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Copy email address</span>
-                  </>
-                )}
-              </button>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 rounded border border-control-border bg-surface hover:bg-subtle active:bg-subtle text-ink text-sm font-medium transition-colors"
+                >
+                  {copyState === "copied" ? (
+                    <>
+                      <Check className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+                      <span>Email copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>Copy email address</span>
+                    </>
+                  )}
+                </button>
+              </Tooltip>
             </div>
 
             <p role="status" aria-live="polite" className="text-xs text-ink-muted min-h-4">

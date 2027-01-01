@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import Lanyard from "./Lanyard";
+import Tooltip from "./Tooltip";
 import profilePic from "../assets/2_Mercado_JamesFrancis_Pic 2.png";
 import { personalInfo } from "../data/portfolioData";
 
@@ -70,33 +71,35 @@ export default function PortraitLanyard() {
   const strapImage = useMemo(() => createStrapDataUri(), []);
 
   return (
-    <div
-      role="img"
-      aria-label={`Interactive 3D lanyard badge with portrait of ${personalInfo.name}. Drag to swing or click to flip.`}
-      className="w-full h-[360px] sm:h-[400px] md:absolute md:top-14 lg:top-16 md:right-0 md:w-[44%] lg:w-[46%] md:h-[480px] lg:h-[520px] md:z-10"
-    >
-      <Lanyard
-        frontImage={profilePic}
-        backImage={backImage}
-        strapImage={strapImage}
-        imageFit="cover"
-        cardColor="#181816"
-        orientation="portrait"
-        finish="glossy"
-        cornerRadius={0.28}
-        size={0.7}
-        anchor="center"
-        strapLength={0.38}
-        strapColor="#266127"
-        strapWidth={0.68}
-        metal="silver"
-        gravity={1}
-        damping={0.55}
-        elasticity={0.5}
-        breeze={0.35}
-        interactive
-        intro
-      />
-    </div>
+    <Tooltip content="Drag to swing · Click to flip" side="bottom" mono>
+      <div
+        role="img"
+        aria-label={`Interactive 3D lanyard badge with portrait of ${personalInfo.name}. Drag to swing or click to flip.`}
+        className="w-full h-[360px] sm:h-[400px] md:absolute md:top-14 lg:top-16 md:right-0 md:w-[44%] lg:w-[46%] md:h-[480px] lg:h-[520px] md:z-10"
+      >
+        <Lanyard
+          frontImage={profilePic}
+          backImage={backImage}
+          strapImage={strapImage}
+          imageFit="cover"
+          cardColor="#181816"
+          orientation="portrait"
+          finish="glossy"
+          cornerRadius={0.28}
+          size={0.7}
+          anchor="center"
+          strapLength={0.38}
+          strapColor="#266127"
+          strapWidth={0.68}
+          metal="silver"
+          gravity={1}
+          damping={0.55}
+          elasticity={0.5}
+          breeze={0.35}
+          interactive
+          intro
+        />
+      </div>
+    </Tooltip>
   );
 }

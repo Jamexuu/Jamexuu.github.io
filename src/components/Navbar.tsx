@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
 import { ExternalArrowIcon } from "./SocialIcons";
+import Tooltip from "./Tooltip";
 
 interface NavbarProps {
   activeSection?: string;
@@ -128,47 +129,59 @@ export default function Navbar({ activeSection = "" }: NavbarProps) {
 
             <span aria-hidden="true" className="h-4 w-px bg-rule mx-1.5" />
 
-            <a
-              href="https://github.com/Jamexuu"
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-1.5 min-h-11 px-3 text-ink-secondary hover:text-accent active:opacity-80 font-medium transition-colors"
-            >
-              <span>GitHub</span>
-              <ExternalArrowIcon className="w-3.5 h-3.5 text-ink-muted group-hover:text-accent transition-colors shrink-0" />
-            </a>
+            <Tooltip content="github.com/Jamexuu" side="bottom" mono>
+              <a
+                href="https://github.com/Jamexuu"
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-1.5 min-h-11 px-3 text-ink-secondary hover:text-accent active:opacity-80 font-medium transition-colors"
+              >
+                <span>GitHub</span>
+                <ExternalArrowIcon className="w-3.5 h-3.5 text-ink-muted group-hover:text-accent transition-colors shrink-0" />
+              </a>
+            </Tooltip>
           </nav>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-pressed={isDark}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="ml-1 inline-flex items-center gap-1.5 min-h-11 px-3 rounded border border-control-border bg-surface hover:bg-subtle active:bg-subtle text-ink text-xs font-mono transition-colors"
+          <Tooltip
+            content={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            side="bottom"
           >
-            {isDark ? (
-              <Sun className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            ) : (
-              <Moon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            )}
-            <span>{isDark ? "Light" : "Dark"}</span>
-          </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-pressed={isDark}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              className="ml-1 inline-flex items-center gap-1.5 min-h-11 px-3 rounded border border-control-border bg-surface hover:bg-subtle active:bg-subtle text-ink text-xs font-mono transition-colors"
+            >
+              {isDark ? (
+                <Sun className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              ) : (
+                <Moon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              )}
+              <span>{isDark ? "Light" : "Dark"}</span>
+            </button>
+          </Tooltip>
         </div>
 
         <div className="flex md:hidden items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-pressed={isDark}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex items-center justify-center min-h-11 min-w-11 px-2.5 rounded border border-control-border bg-surface hover:bg-subtle active:bg-subtle text-ink transition-colors"
+          <Tooltip
+            content={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            side="bottom"
           >
-            {isDark ? (
-              <Sun className="w-4 h-4" aria-hidden="true" />
-            ) : (
-              <Moon className="w-4 h-4" aria-hidden="true" />
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-pressed={isDark}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              className="inline-flex items-center justify-center min-h-11 min-w-11 px-2.5 rounded border border-control-border bg-surface hover:bg-subtle active:bg-subtle text-ink transition-colors"
+            >
+              {isDark ? (
+                <Sun className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Moon className="w-4 h-4" aria-hidden="true" />
+              )}
+            </button>
+          </Tooltip>
 
           <button
             ref={menuButtonRef}
